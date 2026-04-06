@@ -1,0 +1,23 @@
+初期のPCではExecutionPolicyが一番厳しくなっているのでローカルのスクリプトは許可するようにする
+
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+uv venv ->仮想環境を作成（古いvenvは削除しておく）
+.venv\Scripts\Activate ->仮想環境をアクティベイト
+uv pip install pyinstaller -> インストーラをインストール
+uv pip install -r requirement.txt -> ライブラリを先にインストール
+
+■■■ビルド時のコマンド■■■
+pyinstaller launcher_ver2.py --noconsole --onedir --name "MyLauncher" --clean --version-file="version_info.txt" --icon=rocket.ico
+
+
+移行すべきファイル
+- ソースコード
+- requirement.txt
+- version_info.txt
+- rocket.ico
+
+エラー確認用（コンソール画面を表示させる）
+pyinstaller launcher_ver2.py --onedir --name "MyLauncher" --clean --version-file="version_info.txt" --icon=rocket.ico
+
+エラーが出て再ビルドする場合はアプリを終了させないと、ターミナルでエラーが出る。

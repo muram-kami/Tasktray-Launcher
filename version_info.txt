@@ -1,0 +1,56 @@
+# UTF-8
+#
+# For more details about fixed file info 'ffi' see:
+# http://msdn.microsoft.com/en-us/library/ms646997.aspx
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    # filevers と prodvers は、コンピュータが管理するためのバージョン番号です。
+    # (メジャー, マイナー, ビルド, リビジョン) の4つの数字で指定します。
+    filevers=(1, 1, 0, 0),
+    prodvers=(1, 1, 0, 0),
+    
+    # 以下の設定は通常変更する必要はありません
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,     # Windows NT用であることを示します
+    fileType=0x1,   # アプリケーション(.exe)であることを示します
+    subtype=0x0,
+    date=(0, 0)
+    ),
+  kids=[
+    StringFileInfo(
+      [
+      StringTable(
+        '041104b0', # 【重要】ここを日本語(0411)の設定に変更しました（元は英語0409でした）
+        [
+        # 会社名
+        StringStruct('CompanyName', 'MBC開発株式会社'),
+        
+        # ファイルの説明（マウスオーバーした時などに出る文章）
+        StringStruct('FileDescription', 'タスクトレイ常駐型ランチャー'),
+        
+        # ファイルバージョン（人が見る用の文字）
+        StringStruct('FileVersion', '1.1.0.0'),
+        
+        # 内部名（通常はexe名から拡張子を除いたもの）
+        # ※ここが 'cmd' になっていたので修正しました
+        StringStruct('InternalName', 'Launcher'),
+        
+        # 著作権表記（一般的な書き方に整えました）
+        StringStruct('LegalCopyright', 'Copyright (C) 2025 MBC開発株式会社'),
+        
+        # 元のファイル名
+        StringStruct('OriginalFilename', 'Launcher.exe'),
+        
+        # 製品名
+        StringStruct('ProductName', 'ランチャー'),
+        
+        # 製品バージョン
+        StringStruct('ProductVersion', '1.1.0.0')])
+      ]), 
+    
+    # 言語設定の翻訳リスト
+    # 1041 = 日本語 (16進数で0x0411), 1200 = Unicode
+    VarFileInfo([VarStruct('Translation', [1041, 1200])])
+  ]
+)
